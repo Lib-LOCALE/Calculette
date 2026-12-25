@@ -13,9 +13,11 @@ jobs:
   build-linux:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Linux build dependencies
         run: |
           sudo apt-get update
@@ -31,7 +33,7 @@ jobs:
           cp icons/*.png icons/icon.svg target/package-linux/icons/
           tar -czvf target/release/calculatrice-linux-x64.tar.gz -C target/package-linux .
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: calculatrice-linux-x64
           path: target/release/calculatrice-linux-x64.tar.gz
@@ -39,9 +41,11 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Build release
         run: cargo build --release --locked
       - name: Package Windows
@@ -49,7 +53,7 @@ jobs:
         run: |
           Compress-Archive -Path target/release/calculatrice.exe,LICENSE,ui/fonts/OFL.txt,ui/icons/flags/LICENSE-flag-icons.txt -DestinationPath target/release/calculatrice-windows-x64.zip -Force
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: calculatrice-windows-x64
           path: target/release/calculatrice-windows-x64.zip
@@ -57,7 +61,7 @@ jobs:
   build-flatpak:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Flatpak build tools
         run: |
           sudo apt-get update
@@ -67,7 +71,7 @@ jobs:
         run: |
           FLATPAK_SKIP_INSTALL=1 bash scripts/build-flatpak.sh
       - name: Upload Flatpak artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: calculatrice-flatpak
           path: calculatrice.flatpak
@@ -77,9 +81,9 @@ jobs:
     needs: [build-linux, build-windows, build-flatpak]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: artifacts
       - name: Publish GitHub Release
