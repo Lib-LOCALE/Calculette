@@ -12,6 +12,10 @@
 <p align="center"><a href="#download">Download</a> · <a href="#features">Features</a> · <a href="#build-from-source">Build from source</a> · <a href="#en-français">En français</a></p>
 
 <p align="center">
+  <a href="docs/calculatrice-demo.mp4"><img src="docs/demo.webp" alt="Calculette adding 0.1 and 0.2, switching to scientific mode, then changing theme" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshot.png" alt="Calculette in scientific mode with calculation history" width="510">
   <img src="docs/settings.png" alt="Calculette settings with theme previews and seven accent swatches" width="218">
 </p>
